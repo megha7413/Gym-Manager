@@ -1,0 +1,13 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <div class="p-4 bg-secondary bg-opacity-10 rounded">
+    <h1>Welcome to Gym Manager</h1>
+    <p>Manage members, subscriptions, and see days left for each subscription.</p>
+    {% if not current_user.is_authenticated %}
+      <a class="btn btn-primary" href="/login">Login</a>
+      <a class="btn btn-light text-dark" href="/signup">Sign up</a>
+    {% else %}
+      <a class="btn btn-success" href="/dashboard">Go to Dashboard</a>
+    {% endif %}
+  </div>
+{% endblock %}

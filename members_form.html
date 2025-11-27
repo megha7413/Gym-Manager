@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2>{{ 'Edit' if member else 'Add' }} Member</h2>
+<form method="post">
+  <div class="mb-2"><label>Name</label><input name="name" class="form-control" value="{{ member.name if member else '' }}" required></div>
+  <div class="mb-2"><label>Email</label><input name="email" type="email" class="form-control" value="{{ member.email if member else '' }}"></div>
+  <div class="mb-2"><label>Phone</label><input name="phone" class="form-control" value="{{ member.phone if member else '' }}"></div>
+  <div class="mb-2"><label>Plan</label>
+    <select name="plan" class="form-select" required>
+      <option value="weekly" {% if member and member.plan=='weekly' %}selected{% endif %}>Weekly</option>
+      <option value="6months" {% if member and member.plan=='6months' %}selected{% endif %}>6 Months</option>
+      <option value="yearly" {% if member and member.plan=='yearly' %}selected{% endif %}>Yearly</option>
+    </select>
+  </div>
+  <div class="mb-2"><label>Paid amount</label><input name="paid_amount" class="form-control" value="{{ member.paid_amount if member else '' }}"></div>
+  <div class="mb-2"><label>Start date</label><input name="start_date" type="date" class="form-control" value="{{ member.start_date if member and member.start_date else '' }}"></div>
+  <button class="btn btn-primary mt-2">Save</button>
+</form>
+{% endblock %}

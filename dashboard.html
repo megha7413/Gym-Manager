@@ -1,0 +1,42 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Members</h2>
+  <div>
+    <a class="btn btn-success" href="/members/new">Add Member</a>
+    <a class="btn btn-outline-light ms-2" href="/export/csv">Export CSV</a>
+  </div>
+</div>
+<table class="table table-dark table-striped">
+  <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Plan</th><th>Paid</th><th>Start</th><th>End</th><th>Days Left</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for item in members %}
+      {% set m = item.member %}
+      <tr>
+        <td>{{ m.name }}</td>
+        <td>{{ m.email }}</td>
+        <td>{{ m.phone }}</td>
+        <td>{{ m.plan }}</td>
+        <td>{{ '%.2f'|format(m.paid_amount) }}</td>
+        <td>{{ m.start_date }}</td>
+        <td>{{ m.end_date }}</td>
+        <td>
+          {% if item.days_left is not none %}
+            {% if item.days_left < 0 %}
+              <span class="text-danger">Expired {{ -item.days_left }} days ago</span>
+            {% else %}
+              {{ item.days_left }} days
+            {% endif %}
+          {% else %}
+            -
+          {% endif %}
+        </td>
+        <td>
+          <a class="btn btn-sm btn-primary" href="/members/{{ m.id }}/edit">Edit</a>
+          <form style="display:inline" method="post" action="/members/{{ m.id }}/delete"><button class="btn btn-sm btn-danger ms-1">Delete</button></form>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
